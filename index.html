@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Transport Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Mobile backdrop for sidebar -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 6v6" />
+              <path d="M15 6v6" />
+              <path d="M2 12h19.6" />
+              <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" />
+              <circle cx="7" cy="18" r="2" />
+              <path d="M9 18h5" />
+              <circle cx="16" cy="18" r="2" />
+            </svg>
+          </span>
+          <div class="brand-text">
+            <span class="brand-title">CampusTransit</span>
+            <span class="brand-subtitle">Transport Portal</span>
+          </div>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn sidebar-close-btn" type="button" aria-label="Close navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul class="nav-list">
+          <li>
+            <button type="button" class="nav-item active" data-section="dashboard">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="9" rx="1" />
+                <rect x="14" y="3" width="7" height="5" rx="1" />
+                <rect x="14" y="12" width="7" height="9" rx="1" />
+                <rect x="3" y="16" width="7" height="5" rx="1" />
+              </svg>
+              <span>Dashboard</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-section="buses">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 6v6" />
+                <path d="M16 6v6" />
+                <path d="M2 12h20" />
+                <path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" />
+                <circle cx="7" cy="18" r="2" />
+                <circle cx="17" cy="18" r="2" />
+              </svg>
+              <span>Bus Management</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-section="drivers">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+              <span>Driver Management</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-section="routes">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="6" cy="19" r="3" />
+                <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
+                <circle cx="18" cy="5" r="3" />
+              </svg>
+              <span>Route Management</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-section="students">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+              <span>Student Management</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-section="allocations">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 3h5v5" />
+                <path d="M8 3H3v5" />
+                <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" />
+                <path d="m15 9 6-6" />
+              </svg>
+              <span>Transport Allocation</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="logout-btn" class="nav-item nav-item-danger">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle-btn" class="icon-btn menu-toggle-btn" type="button" aria-label="Open navigation menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 class="project-title">College Transport Management System</h1>
+            <p id="current-section-label" class="section-breadcrumb">Dashboard Overview</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="admin-profile">
+            <div class="admin-avatar" aria-hidden="true">AD</div>
+            <div class="admin-info">
+              <span class="admin-name">Transport Admin</span>
+              <span class="admin-role">Administrator</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Toast / Alert Container -->
+        <div id="alert-box" class="alert-box hidden" role="status" aria-live="polite">
+          <span id="alert-message"></span>
+          <button id="alert-close-btn" type="button" class="alert-close" aria-label="Dismiss message">&times;</button>
+        </div>
+
+        <!-- SECTION 1: DASHBOARD -->
+        <section id="section-dashboard" class="page-section active" aria-labelledby="dashboard-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="dashboard-heading">Dashboard Overview</h2>
+              <p class="section-subtitle">Summary of college fleet, drivers, routes, and student transport records.</p>
+            </div>
+          </div>
+
+          <!-- Statistics Grid -->
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon stat-icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" />
+                  <path d="M2 12h20" />
+                  <circle cx="7" cy="18" r="2" />
+                  <circle cx="17" cy="18" r="2" />
+                </svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Total Buses</span>
+                <strong id="stat-total-buses" class="stat-value">0</strong>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon stat-icon-teal" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                </svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Total Drivers</span>
+                <strong id="stat-total-drivers" class="stat-value">0</strong>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon stat-icon-indigo" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                </svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Registered Students</span>
+                <strong id="stat-total-students" class="stat-value">0</strong>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon stat-icon-amber" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="6" cy="19" r="3" />
+                  <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
+                  <circle cx="18" cy="5" r="3" />
+                </svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Transport Routes</span>
+                <strong id="stat-total-routes" class="stat-value">0</strong>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon stat-icon-green" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 11l3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Students Using Transport</span>
+                <strong id="stat-transport-students" class="stat-value">0</strong>
+              </div>
+            </article>
+          </div>
+
+          <!-- Recent Activity Tables -->
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>Recently Added Buses</h3>
+                <button type="button" class="link-btn" data-jump="buses">View All</button>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Bus ID</th>
+                      <th>Reg. Number</th>
+                      <th>Model</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-buses-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Recent Student Registrations</h3>
+                <button type="button" class="link-btn" data-jump="students">View All</button>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Reg. No</th>
+                      <th>Student Name</th>
+                      <th>Department</th>
+                      <th>Route</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-students-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: BUS MANAGEMENT -->
+        <section id="section-buses" class="page-section" aria-labelledby="buses-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="buses-heading">Bus Management</h2>
+              <p class="section-subtitle">Manage college buses, seating capacities, route assignments, and operational status.</p>
+            </div>
+            <button type="button" id="add-bus-btn" class="btn btn-primary">+ Add New Bus</button>
+          </div>
+
+          <div class="card">
+            <div class="toolbar">
+              <div class="search-group">
+                <label for="bus-search" class="sr-only">Search buses by registration number</label>
+                <input type="search" id="bus-search" class="form-control" placeholder="Search by registration number..." />
+              </div>
+              <div class="filter-group">
+                <label for="bus-status-filter" class="sr-only">Filter by bus status</label>
+                <select id="bus-status-filter" class="form-control">
+                  <option value="">All Statuses</option>
+                  <option value="Active">Active</option>
+                  <option value="Maintenance">Maintenance</option>
+                </select>
+                <label for="bus-route-filter" class="sr-only">Filter by assigned route</label>
+                <select id="bus-route-filter" class="form-control">
+                  <option value="">All Routes</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Bus ID</th>
+                    <th>Registration No.</th>
+                    <th>Bus Model</th>
+                    <th>Capacity</th>
+                    <th>Assigned Route</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="buses-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: DRIVER MANAGEMENT -->
+        <section id="section-drivers" class="page-section" aria-labelledby="drivers-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="drivers-heading">Driver Management</h2>
+              <p class="section-subtitle">Maintain driver profiles, licence details, and bus assignments.</p>
+            </div>
+            <button type="button" id="add-driver-btn" class="btn btn-primary">+ Add New Driver</button>
+          </div>
+
+          <div class="card">
+            <div class="toolbar">
+              <div class="search-group">
+                <label for="driver-search" class="sr-only">Search drivers by name</label>
+                <input type="search" id="driver-search" class="form-control" placeholder="Search drivers by name..." />
+              </div>
+              <div class="filter-group">
+                <label for="driver-bus-filter" class="sr-only">Filter by assignment status</label>
+                <select id="driver-bus-filter" class="form-control">
+                  <option value="">All Drivers</option>
+                  <option value="assigned">Assigned to Bus</option>
+                  <option value="unassigned">Unassigned</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Driver ID</th>
+                    <th>Driver Name</th>
+                    <th>Phone Number</th>
+                    <th>Licence Number</th>
+                    <th>Assigned Bus</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="drivers-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: ROUTE MANAGEMENT -->
+        <section id="section-routes" class="page-section" aria-labelledby="routes-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="routes-heading">Route Management</h2>
+              <p class="section-subtitle">Define college bus routes, stop counts, and daily schedules.</p>
+            </div>
+            <button type="button" id="add-route-btn" class="btn btn-primary">+ Add New Route</button>
+          </div>
+
+          <div class="card">
+            <div class="toolbar">
+              <div class="search-group">
+                <label for="route-search" class="sr-only">Search routes</label>
+                <input type="search" id="route-search" class="form-control" placeholder="Search by route name or point..." />
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Route ID</th>
+                    <th>Route Name</th>
+                    <th>Starting Point</th>
+                    <th>Destination</th>
+                    <th>Stops</th>
+                    <th>Departure</th>
+                    <th>Arrival</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="routes-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: STUDENT MANAGEMENT -->
+        <section id="section-students" class="page-section" aria-labelledby="students-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="students-heading">Student Management</h2>
+              <p class="section-subtitle">Register students for college transport and manage route and bus details.</p>
+            </div>
+            <button type="button" id="add-student-btn" class="btn btn-primary">+ Register Student</button>
+          </div>
+
+          <div class="card">
+            <div class="toolbar">
+              <div class="search-group">
+                <label for="student-search" class="sr-only">Search students by name or register number</label>
+                <input type="search" id="student-search" class="form-control" placeholder="Search by name or register number..." />
+              </div>
+              <div class="filter-group">
+                <label for="student-route-filter" class="sr-only">Filter students by route</label>
+                <select id="student-route-filter" class="form-control">
+                  <option value="">All Routes</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Register No.</th>
+                    <th>Department</th>
+                    <th>Year</th>
+                    <th>Phone</th>
+                    <th>Assigned Route</th>
+                    <th>Assigned Bus</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="students-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6: TRANSPORT ALLOCATION -->
+        <section id="section-allocations" class="page-section" aria-labelledby="allocations-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="allocations-heading">Transport Allocation</h2>
+              <p class="section-subtitle">Assign buses to routes, drivers to buses, and students to routes with conflict checks.</p>
+            </div>
+          </div>
+
+          <!-- Allocation Forms Grid -->
+          <div class="allocation-grid">
+            <!-- Assign Bus to Route -->
+            <form id="alloc-bus-route-form" class="card allocation-card" novalidate>
+              <h3>Assign Bus to Route</h3>
+              <p class="card-desc">Link an unassigned active bus to a transport route.</p>
+              <div class="form-group">
+                <label for="alloc-bus-select">Select Bus</label>
+                <select id="alloc-bus-select" class="form-control" required></select>
+              </div>
+              <div class="form-group">
+                <label for="alloc-route-for-bus">Select Route</label>
+                <select id="alloc-route-for-bus" class="form-control" required></select>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Assign Bus to Route</button>
+            </form>
+
+            <!-- Assign Driver to Bus -->
+            <form id="alloc-driver-bus-form" class="card allocation-card" novalidate>
+              <h3>Assign Driver to Bus</h3>
+              <p class="card-desc">Assign an available driver to operate a specific bus.</p>
+              <div class="form-group">
+                <label for="alloc-driver-select">Select Driver</label>
+                <select id="alloc-driver-select" class="form-control" required></select>
+              </div>
+              <div class="form-group">
+                <label for="alloc-bus-for-driver">Select Bus</label>
+                <select id="alloc-bus-for-driver" class="form-control" required></select>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Assign Driver to Bus</button>
+            </form>
+
+            <!-- Assign Student to Route -->
+            <form id="alloc-student-route-form" class="card allocation-card" novalidate>
+              <h3>Assign Student to Route</h3>
+              <p class="card-desc">Enroll a registered student into a route and its assigned bus.</p>
+              <div class="form-group">
+                <label for="alloc-student-select">Select Student</label>
+                <select id="alloc-student-select" class="form-control" required></select>
+              </div>
+              <div class="form-group">
+                <label for="alloc-route-for-student">Select Route</label>
+                <select id="alloc-route-for-student" class="form-control" required></select>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Assign Student to Route</button>
+            </form>
+          </div>
+
+          <!-- Current Route-Bus-Driver Allocation Table -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Current Route, Bus &amp; Driver Allocations</h3>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Route</th>
+                    <th>Timings</th>
+                    <th>Assigned Bus</th>
+                    <th>Assigned Driver</th>
+                    <th>Students / Capacity</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="allocations-routes-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Current Student Transport Allocations Table -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Student Transport Allocations</h3>
+              <div class="filter-group">
+                <label for="alloc-student-filter" class="sr-only">Filter student allocations by route</label>
+                <select id="alloc-student-filter" class="form-control">
+                  <option value="">All Routes</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Register No.</th>
+                    <th>Assigned Route</th>
+                    <th>Assigned Bus</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="allocations-students-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Record Modal -->
+  <div id="record-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">Add Record</h3>
+        <button type="button" id="modal-close-btn" class="icon-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="modal-form" class="modal-body" novalidate>
+        <div id="modal-form-error" class="form-error hidden" role="alert"></div>
+        <div id="modal-fields" class="modal-fields"></div>
+        <div class="modal-footer">
+          <button type="button" id="modal-cancel-btn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="modal-submit-btn" class="btn btn-primary">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (Delete / Reset / Logout) -->
+  <div id="confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <h3 id="confirm-title">Confirm Action</h3>
+        <button type="button" id="confirm-close-btn" class="icon-btn" aria-label="Close confirmation">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message" class="confirm-message">Are you sure you want to proceed?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="confirm-cancel-btn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="confirm-ok-btn" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logged Out Overlay (Optional Logout State) -->
+  <div id="logout-screen" class="logout-screen hidden" role="dialog" aria-modal="true" aria-labelledby="logout-heading">
+    <div class="logout-card">
+      <div class="brand-icon logout-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M8 6v6" />
+          <path d="M15 6v6" />
+          <path d="M2 12h19.6" />
+          <path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" />
+          <circle cx="7" cy="18" r="2" />
+          <circle cx="17" cy="18" r="2" />
+        </svg>
+      </div>
+      <h2 id="logout-heading">Session Ended</h2>
+      <p>You have logged out of the College Transport Management System.</p>
+      <button type="button" id="login-again-btn" class="btn btn-primary">Sign Back In as Admin</button>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
